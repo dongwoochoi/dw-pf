@@ -73,12 +73,12 @@ export default function DefaultModal({
       <div
         css={header(projectModalSizeConverter().headerMarginBottom, isMobile)}
       >
-        <div css={leftHeader(projectModalSizeConverter().headerGap)}>
+        <div css={leftHeader(projectModalSizeConverter().headerGap, projectModalSizeConverter().headerFont)}>
           <LightText css={{ whiteSpace: "nowrap" }}>한줄 소개</LightText>
           <LightText css={{ whiteSpace: "nowrap" }}>진행상태</LightText>
           <LightText css={{ whiteSpace: "nowrap" }}>기술 태그</LightText>
         </div>
-        <div css={rightHeader(projectModalSizeConverter().headerGap)}>
+        <div css={rightHeader(projectModalSizeConverter().headerGap, projectModalSizeConverter().headerFont)}>
           <LightText>{oneLineIntroduce}</LightText>
           <LightText> {status}</LightText>
           <div css={tagBox}>
@@ -289,22 +289,22 @@ const header = (marginBottom: number, isMobile: boolean) => ({
   marginBottom: `${marginBottom}px`,
 });
 
-const leftHeader = (gap: number) => ({
+const leftHeader = (gap: number, fontSize: number) => ({
   display: "flex",
   flexDirection: "column" as const,
   gap: `${gap}px`,
   fontFamily: "agro",
-  fontSize: "24px",
+  fontSize: `${fontSize}px`,
   color: "var(--text-primary)",
   justifyContent: "center",
 });
 
-const rightHeader = (gap: number) => ({
+const rightHeader = (gap: number, fontSize: number) => ({
   display: "flex",
   flexDirection: "column" as const,
   gap: `${gap}px`,
   fontFamily: "agro",
-  fontSize: "24px",
+  fontSize: `${fontSize}px`,
   color: "var(--text-primary)",
   justifyContent: "flex-start",
 });

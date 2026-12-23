@@ -408,14 +408,15 @@ export default function useMeasurement() {
       return {
         headerGap: 24,
         headerMarginBottom: 60,
+        headerFont: 20,
         font: {
-          title: 60,
-          boldSize: 36,
-          category: 24,
-          imgTitle: 16,
+          title: 56,
+          boldSize: 32,
+          category: 20,
+          imgTitle: 12,
         },
         tag: {
-          fontSize: 20,
+          fontSize: 16,
           padding: 8,
           height: 30,
         },
@@ -425,6 +426,7 @@ export default function useMeasurement() {
       return {
         headerGap: 16,
         headerMarginBottom: 40,
+        headerFont: 24,
         font: {
           title: 48,
           boldSize: 28,
@@ -442,6 +444,7 @@ export default function useMeasurement() {
       return {
         headerGap: 8,
         headerMarginBottom: 24,
+        headerFont: 24,
         font: {
           title: 36,
           boldSize: 20,
@@ -458,6 +461,7 @@ export default function useMeasurement() {
     return {
       headerGap: 8,
       headerMarginBottom: 8,
+      headerFont: 24,
       font: {
         title: 36,
         boldSize: 16,
