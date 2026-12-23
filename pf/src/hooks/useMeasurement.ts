@@ -201,7 +201,7 @@ export default function useMeasurement() {
         fontSize: 20,
         mainPadding: "24px 36px",
         subPadding: "8px 16px",
-        lineHeight: 36,
+        lineHeight: 32,
       };
     }
     if (isLaptop) {
