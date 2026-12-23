@@ -198,7 +198,7 @@ export default function useMeasurement() {
     if (isPc) {
       return {
         gap: 32,
-        fontSize: 24,
+        fontSize: 20,
         mainPadding: "24px 36px",
         subPadding: "8px 16px",
         lineHeight: 36,
