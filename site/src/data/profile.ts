@@ -38,3 +38,10 @@ export const skills = [
   { group: "Backend", items: ["PHP (CodeIgniter 3)", "MySQL", "AWS RDS"] },
   { group: "AI · Tools", items: ["Claude Code", "Python", "Git", "Figma"] },
 ];
+
+export const education = [
+  { title: "동의대학교 산업ICT기술공학과 학사 졸업", period: "2018.03 – 2024.02", note: "C·Java·Python 기반 프로그래밍, 자료구조·알고리즘 등 CS 기초" },
+  { title: "GDSC DEU 멤버", period: "2022.09 – 2024.02", note: "React·Spring 스터디, 2023 Winter 해커톤" },
+  { title: "창업동아리 DEU_Dev 부리더", period: "2023.03 – 2023.07", note: "제3회 부산진구 대학연합 창업아이디어 경진대회 우수상" },
+  { title: "전문하사 복무", period: "2020.08 – 2021.02", note: "" },
+];

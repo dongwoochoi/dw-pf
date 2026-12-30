@@ -1,5 +1,8 @@
 export type CaseSection = { title: string; problem: string; solution: string; result: string };
 
+export type GalleryItem = { src: string; caption: string };
+export type Extra = { title: string; desc: string };
+
 export type Project = {
   slug: string;
   name: string;
@@ -11,6 +14,8 @@ export type Project = {
   summary: string;
   stack: string[];
   cases: CaseSection[];
+  extras?: Extra[];
+  gallery?: GalleryItem[];
 };
 
 export const projects: Project[] = [
@@ -25,6 +30,20 @@ export const projects: Project[] = [
     summary:
       "인플루언서 매칭·체험단 모집 플랫폼. 메인 로딩 개선, SNS 채널 레지스트리화, PHP 백엔드 병행.",
     stack: ["Next.js", "TypeScript", "Zustand", "SWR", "Chart.js", "PHP", "MySQL"],
+    extras: [
+      { title: "인플루언서 자동 매칭·선정 시스템(커넥트)", desc: "광고주가 카테고리·지역·등급·우대사항을 설정하면 예약 시간에 조건에 맞는 지원자를 자동 추천·선정하는 기능의 프론트엔드 전체 설계·구현. 선정 결과에 따라 캠페인 진행 상태가 자동 갱신됩니다." },
+      { title: "결제 서비스 개선", desc: "헥토 파이낸셜 연동 결제 프로세스 개선." },
+      { title: "다국어 자동 번역", desc: "gTranslate 연동, 헤더 언어 선택 UI 신규 개발(한/영/일/중)." },
+      { title: "카카오 SDK 통합 관리 · 하이브리드 앱 대응", desc: "카카오 JS SDK 공용 로더로 중복 초기화 방지, 공유하기·간편가입·알림톡 유지보수. Android/iOS 앱(Cordova 래핑) 환경을 감지해 브릿지를 로드하는 구조를 실험적으로 구현·검증." },
+      { title: "일정 관리(스케줄러)", desc: "방문 일정 등록·조회용 캘린더 기반 스케줄 관리 페이지 신규 설계·구현." },
+      { title: "데이터 시각화", desc: "Chart.js 기반 선형 + 중첩 바형 복합 그래프 컴포넌트 구현." },
+      { title: "신규 SNS 플랫폼(샤오홍슈) 연동", desc: "SNS 등록 폼, 압축 URL 포함 유효성 검증, 모집현황 반영까지 전체 플로우 구현." },
+    ],
+    gallery: [
+      { src: "/images/gallery/popomon-connect.jpg", caption: "커넥트 관리 화면" },
+      { src: "/images/gallery/popomon-applicants.jpg", caption: "지원자 관리 페이지" },
+      { src: "/images/gallery/popomon-campaign.jpg", caption: "캠페인 상세 화면" },
+    ],
     cases: [
       {
         title: "메인페이지 초기 로딩 속도 개선",
@@ -45,7 +64,7 @@ export const projects: Project[] = [
       {
         title: "PHP 백엔드 병행",
         problem:
-          "해외 사용자가 늘면서 국내 SMS 업체만으로는 미국·중국·일본·대만 번호 인증을 처리할 수 없었습니다.",
+          "국내 SMS 업체만으로는 미국·중국·일본·대만 등 해외 번호의 인증 문자를 보낼 수 없었습니다.",
         solution:
           "국가 코드에 따라 국내는 알리고, 해외는 네이버 클라우드 SENS로 보내도록 CodeIgniter 3 인증 API를 수정했습니다. 레거시 PHP 화면은 Next.js로 옮기고 있습니다.",
         result: "국가별 SMS 인증 라우팅 운영, 프론트와 관리자 페이지의 캠페인 등록 흐름 일치화 진행.",
@@ -63,6 +82,17 @@ export const projects: Project[] = [
     summary:
       "AI 기반 신발 제조 B2B 플랫폼. 상태 구조 개선, React Query v5 대응, 견적 5단계 → 3단계.",
     stack: ["React", "TypeScript", "Recoil", "React Query", "Kakao Map API"],
+    extras: [
+      { title: "견적·공장 매칭 플로우 설계", desc: "카테고리에 따라 AI 즉시 견적과 매니저 검토 견적으로 자동 분기하고, 가견적서부터 공장 매칭·샘플 제작·최종 결제까지 상태 탭으로 추적하도록 설계." },
+      { title: "공장관리 플로우", desc: "코디네이터가 지역·작업형태·작업품목으로 공장을 필터링하고 작업 단계별로 직접 매칭하는 화면 구현." },
+      { title: "구조와 반응형", desc: "5단계 Atomic Design 패턴으로 폴더 구조화, react-responsive 기반 모바일·데스크톱 반응형." },
+      { title: "지속적인 UI/UX 개선", desc: "메인페이지 리뉴얼, 피드백·수정사항 반영." },
+    ],
+    gallery: [
+      { src: "/images/gallery/sinple-estimate.jpg", caption: "견적 신청 화면" },
+      { src: "/images/gallery/sinple-factory-map.jpg", caption: "공장지도 화면" },
+      { src: "/images/gallery/sinple-estimate-list.jpg", caption: "견적 목록" },
+    ],
     cases: [
       {
         title: "리렌더링 최적화",
@@ -97,6 +127,16 @@ export const projects: Project[] = [
     summary:
       "사내 데이터 라벨링 툴. 단축키 디바운스로 서버 과부하 해결, useBlocker 기반 이탈 방지.",
     stack: ["React", "TypeScript", "Jotai", "React Query"],
+    extras: [
+      { title: "라벨링 워크플레이스", desc: "페이지당 이미지 10장 분할, 단축키, 썸네일 목록 방향키 선택, 필드 타입(텍스트/단일·다중선택/카테고리/태그)별 메타데이터 입력 폼. 저장 시 변경된 값만 반영하고 다음 이미지로 자동 이동." },
+      { title: "Zoom Viewer", desc: "커서 좌표 기준으로 범위를 확대해 보여 주는 이미지 줌 뷰어 구현." },
+      { title: "구조", desc: "3단계 Atomic Design 패턴으로 폴더 구조화." },
+    ],
+    gallery: [
+      { src: "/images/gallery/kristag-labeling.jpg", caption: "라벨링 작업 화면" },
+      { src: "/images/gallery/kristag-zoom.jpg", caption: "줌 뷰어 작동 화면" },
+      { src: "/images/gallery/kristag-metadata.jpg", caption: "메타데이터 화면" },
+    ],
     cases: [
       {
         title: "서버 과부하 해결",
@@ -123,6 +163,11 @@ export const projects: Project[] = [
     summary:
       "LLM 기반 주식 자동매매. 역할별 AI 에이전트 팀으로 개발하고, 로그·DB 교차검증으로 운영.",
     stack: ["Python", "Claude Code"],
+    extras: [
+      { title: "LLM 모델 대항전", desc: "Claude·Gemini·GPT에 같은 과거 시세를 주고 모의매매로 경쟁시켜 수익률 리더보드 산출. 체결·손익 계산은 코드가, LLM은 주문 JSON만 생성. 결과로 실거래 모델 확정." },
+      { title: "라이브 운영", desc: "단기(4일 로테이션)·단타(장중 실시간) 전략을 독립 스케줄로 상시 가동. 성과 집계·분석과 장중 모니터링까지 에이전트에게 위임." },
+      { title: "멀티 에이전트 코드 리뷰", desc: "리뷰 파이프라인으로 재진입·사이징 버그 등 치명적 결함을 배포 전에 발견." },
+    ],
     cases: [
       {
         title: "AI 에이전트 개발팀 운영",
@@ -137,7 +182,34 @@ export const projects: Project[] = [
         solution: "실거래 로그와 DB로 원인부터 진단하게 하는 루틴을 정착시켰습니다.",
         result: "캐시 오염, 주말 오작동, 잔고조회 크래시 등 버그 발견·수정.",
       },
+      {
+        title: "에이전트 편향으로 인한 반복 오류 해결",
+        problem:
+          "에이전트가 같은 오류를 여러 번 시도해도 풀지 못했습니다. 추적해 보니 작업 과정에서 특정 가능성을 암묵적으로 배제하는 편향이 생겨, 매번 같은 범위 안에서만 해결을 시도하고 있었습니다.",
+        solution:
+          "편향 때문에 배제했던 항목들을 다시 나열하게 한 뒤, 그 항목들의 공통분모를 찾도록 지시했습니다. 그 공통분모를 단서로 기존에 고려하지 않던 원인까지 범위를 넓혔습니다.",
+        result: "반복 실패하던 오류를 해결하고, 편향을 깨는 지시 방법론으로 정착.",
+      },
     ],
+  },
+];
+
+export type OtherProject = { name: string; type: string; desc: string; stack: string[]; image: string };
+
+export const otherProjects: OtherProject[] = [
+  {
+    name: "LG 제품 리뷰 라벨링 툴",
+    type: "산학 프로젝트",
+    desc: "LG 제품 리뷰·댓글을 대상·현상·카테고리별로 라벨링하는 툴. Django로 프론트·백엔드를 모두 맡은 첫 풀스택 프로젝트로, 드래그 앤 드롭 라벨링 UX 개선과 모델명·코드 필터링을 구현했습니다.",
+    stack: ["Django", "AWS", "HTML", "CSS"],
+    image: "/images/gallery/lg-labeling.jpg",
+  },
+  {
+    name: "(주)서르 홈페이지",
+    type: "프리랜서",
+    desc: "의뢰받은 기업 홈페이지 제작. 고화질 이미지·영상 때문에 Lighthouse 60점대였던 성능을 이미지 압축, Lazy import, CSS·JS 재사용으로 80점대까지 개선했습니다. EmailJS 문의 메일, 반응형 구현.",
+    stack: ["React", "TypeScript", "EmailJS"],
+    image: "/images/gallery/seoreu-main.jpg",
   },
 ];
 

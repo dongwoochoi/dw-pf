@@ -73,6 +73,42 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </section>
         ))}
 
+        {p.extras && p.extras.length > 0 && (
+          <section className="flex flex-col gap-6">
+            <h2 className="text-2xl font-extrabold sm:text-[28px]">그 밖의 작업</h2>
+            <ul className="grid gap-4 md:grid-cols-2">
+              {p.extras.map((x) => (
+                <li key={x.title} className="flex flex-col gap-2 rounded-2xl border border-slate-200 p-6">
+                  <h3 className="text-[17px] font-bold">{x.title}</h3>
+                  <p className="leading-relaxed text-slate-600">{x.desc}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {p.gallery && p.gallery.length > 0 && (
+          <section className="flex flex-col gap-6">
+            <h2 className="text-2xl font-extrabold sm:text-[28px]">화면</h2>
+            <ul className="grid gap-6 md:grid-cols-2">
+              {p.gallery.map((g) => (
+                <li key={g.src}>
+                  <figure className="flex flex-col gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={g.src}
+                      alt={g.caption}
+                      loading="lazy"
+                      className="aspect-[16/9] w-full rounded-2xl border border-slate-200 bg-slate-50 object-contain"
+                    />
+                    <figcaption className="text-sm font-medium text-slate-600">{g.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <Link
           href={`/projects/${next.slug}/`}
           className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 p-7 hover:border-accent"

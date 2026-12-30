@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Section } from "@/components/Section";
-import { careers, heroMetrics, profile, skills } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { careers, education, heroMetrics, profile, skills } from "@/data/profile";
+import { otherProjects, projects } from "@/data/projects";
 
 export default function Home() {
   return (
@@ -88,6 +88,31 @@ export default function Home() {
             </li>
           ))}
         </ul>
+
+        <div className="flex flex-col gap-5">
+          <h3 className="text-xl font-extrabold">그 밖의 프로젝트</h3>
+          <ul className="grid gap-5 md:grid-cols-2">
+            {otherProjects.map((o) => (
+              <li key={o.name} className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={o.image}
+                  alt={`${o.name} 화면`}
+                  loading="lazy"
+                  className="aspect-[16/10] w-full rounded-xl border border-slate-200 object-cover object-top sm:w-40 sm:shrink-0"
+                />
+                <div className="flex min-w-0 flex-col gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h4 className="text-lg font-extrabold">{o.name}</h4>
+                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[13px] font-bold text-slate-700">{o.type}</span>
+                  </div>
+                  <p className="text-[15px] leading-relaxed text-slate-600">{o.desc}</p>
+                  <p className="font-mono text-[13px] text-slate-500">{o.stack.join(" · ")}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       {/* AI */}
@@ -148,6 +173,21 @@ export default function Home() {
             </li>
           ))}
         </ol>
+        <div className="flex flex-col gap-4">
+          <h3 className="text-xl font-extrabold">학력 · 활동</h3>
+          <ul className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+            {education.map((e) => (
+              <li key={e.title} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-6 py-4">
+                <div className="flex min-w-0 flex-col gap-0.5">
+                  <p className="font-bold">{e.title}</p>
+                  {e.note && <p className="text-sm text-slate-600">{e.note}</p>}
+                </div>
+                <p className="font-mono text-sm text-slate-600">{e.period}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <h3 className="-mb-4 text-xl font-extrabold">기술 스택</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {skills.map((s) => (
             <div key={s.group} className="rounded-2xl border border-slate-200 bg-white p-6">
