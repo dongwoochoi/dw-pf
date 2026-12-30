@@ -19,15 +19,46 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
 
   const idx = projects.findIndex((x) => x.slug === p.slug);
-  const next = projects[(idx + 1) % projects.length];
+  const total = projects.length;
+  const prev = idx > 0 ? projects[idx - 1] : null;
+  const next = idx < total - 1 ? projects[idx + 1] : null;
 
   return (
     <article>
       <header className={`${p.tint}`}>
         <div className="mx-auto flex max-w-5xl flex-col gap-5 px-6 py-16 sm:px-8 sm:py-20">
-          <Link href="/#projects" className="text-sm font-bold text-slate-700 hover:text-accent">
-            ← 프로젝트 목록
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link href="/#projects" className="text-sm font-bold text-slate-700 hover:text-accent">
+              ← 프로젝트 목록
+            </Link>
+            <p className="font-mono text-sm font-bold text-slate-700">
+              <span className="sr-only">전체 {total}개 중 </span>
+              {idx + 1} / {total}
+            </p>
+          </div>
+          <nav aria-label="프로젝트 바로가기">
+            <ol className="flex flex-wrap gap-2">
+              {projects.map((x, i) => {
+                const current = x.slug === p.slug;
+                return (
+                  <li key={x.slug}>
+                    <Link
+                      href={`/projects/${x.slug}/`}
+                      aria-current={current ? "page" : undefined}
+                      className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-bold ${
+                        current ? "bg-slate-900 text-white" : "bg-white/70 text-slate-700 hover:bg-white"
+                      }`}
+                    >
+                      <span className={`font-mono ${current ? "text-slate-300" : "text-slate-500"}`}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {x.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">{p.name}</h1>
             <span className="rounded-full bg-white/70 px-3 py-1 text-sm font-bold text-slate-700">{p.role}</span>
@@ -109,13 +140,44 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        <Link
-          href={`/projects/${next.slug}/`}
-          className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 p-7 hover:border-accent"
-        >
-          <span className="text-sm font-bold text-slate-600">다음 프로젝트</span>
-          <span className="text-xl font-extrabold">{next.name} →</span>
-        </Link>
+        <nav aria-label="이전·다음 프로젝트" className="grid gap-4 sm:grid-cols-2">
+          {prev ? (
+            <Link
+              href={`/projects/${prev.slug}/`}
+              className="flex flex-col gap-1 rounded-2xl border border-slate-200 p-6 hover:border-accent"
+            >
+              <span className="text-sm font-bold text-slate-600">← 이전 프로젝트 · {idx} / {total}</span>
+              <span className="text-xl font-extrabold">{prev.name}</span>
+            </Link>
+          ) : (
+            <Link
+              href="/#projects"
+              className="flex flex-col gap-1 rounded-2xl border border-slate-200 p-6 hover:border-accent"
+            >
+              <span className="text-sm font-bold text-slate-600">← 첫 번째 프로젝트입니다</span>
+              <span className="text-xl font-extrabold">프로젝트 목록</span>
+            </Link>
+          )}
+          {next ? (
+            <Link
+              href={`/projects/${next.slug}/`}
+              className="flex flex-col items-end gap-1 rounded-2xl border border-slate-200 p-6 text-right hover:border-accent"
+            >
+              <span className="text-sm font-bold text-slate-600">
+                다음 프로젝트 · {idx + 2} / {total} (남은 {total - idx - 1}개) →
+              </span>
+              <span className="text-xl font-extrabold">{next.name}</span>
+            </Link>
+          ) : (
+            <Link
+              href="/#projects"
+              className="flex flex-col items-end gap-1 rounded-2xl border border-accent bg-blue-50 p-6 text-right hover:bg-blue-100"
+            >
+              <span className="text-sm font-bold text-slate-600">마지막 프로젝트까지 보셨습니다 →</span>
+              <span className="text-xl font-extrabold">전체 프로젝트 보기</span>
+            </Link>
+          )}
+        </nav>
       </div>
     </article>
   );
