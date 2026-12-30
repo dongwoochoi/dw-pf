@@ -1,0 +1,168 @@
+import Link from "next/link";
+import { Section } from "@/components/Section";
+import { careers, heroMetrics, profile, skills } from "@/data/profile";
+import { projects } from "@/data/projects";
+
+export default function Home() {
+  return (
+    <>
+      {/* Hero */}
+      <section className="mx-auto flex max-w-5xl flex-col gap-7 px-6 pt-20 pb-16 sm:px-8 sm:pt-28">
+        <p className="font-mono text-sm font-bold tracking-wide text-accent">{profile.role}</p>
+        <h1 className="max-w-3xl text-4xl leading-tight font-extrabold tracking-tight sm:text-[52px]">
+          화면부터 API·DB까지
+          <br />
+          끝까지 책임지는 개발자입니다.
+        </h1>
+        <p className="max-w-2xl text-lg leading-relaxed text-slate-600 sm:text-[19px]">
+          React·TypeScript로 운영 중인 서비스를 만들어 왔고, 포포몬부터는 PHP·MySQL 백엔드까지 함께
+          맡고 있습니다. 개선은 항상 전후 수치로 확인합니다.
+        </p>
+        <div className="mt-2 flex flex-wrap gap-3">
+          <a
+            href={profile.resumeUrl}
+            className="inline-flex min-h-12 items-center rounded-[10px] bg-accent px-6 font-bold text-white hover:bg-accent-dark"
+          >
+            이력서 PDF 받기
+          </a>
+          <a
+            href={profile.github}
+            className="inline-flex min-h-12 items-center rounded-[10px] border border-slate-300 px-6 font-bold hover:border-slate-500"
+          >
+            GitHub
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex min-h-12 items-center rounded-[10px] border border-slate-300 px-6 font-bold hover:border-slate-500"
+          >
+            연락하기
+          </a>
+        </div>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+          {heroMetrics.map((m) => (
+            <li key={m.label} className="rounded-2xl border border-slate-200 bg-slate-50 p-7">
+              <p className="mb-3 text-sm font-medium text-slate-600">{m.label}</p>
+              <p className="text-3xl font-extrabold tracking-tight tabular-nums lg:text-[38px]">
+                {m.before && (
+                  <>
+                    {m.before} <span aria-hidden="true">→</span>
+                    <span className="sr-only">에서</span>{" "}
+                  </>
+                )}
+                <span className="text-accent">{m.after}</span>
+              </p>
+              <p className="mt-3 text-sm text-slate-600">{m.note}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Projects */}
+      <Section
+        id="projects"
+        title="프로젝트"
+        description="카드를 누르면 문제 → 해결 → 성과 순서의 케이스 스터디로 이어집니다."
+        muted
+      >
+        <ul className="grid gap-6 md:grid-cols-2">
+          {projects.map((p) => (
+            <li key={p.slug}>
+              <Link
+                href={`/projects/${p.slug}/`}
+                className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <div className={`flex h-44 items-end p-6 ${p.tint}`}>
+                  <span className="text-2xl font-extrabold tracking-tight tabular-nums sm:text-[28px]">{p.metric}</span>
+                </div>
+                <div className="flex flex-1 flex-col gap-2.5 px-7 pt-6 pb-7">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-[22px] font-extrabold group-hover:text-accent">{p.name}</h3>
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[13px] font-bold text-slate-700">
+                      {p.role}
+                    </span>
+                  </div>
+                  <p className="leading-relaxed text-slate-600">{p.summary}</p>
+                  <p className="mt-auto pt-2 font-mono text-[13px] text-slate-500">{p.stack.join(" · ")}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* AI */}
+      <Section
+        id="ai"
+        title="AI와 일하는 방식"
+        description="회사에서는 개발팀의 AI 에이전트 하네스를 만들고, 개인 프로젝트 MARU에서는 역할을 나눈 에이전트 팀을 운영합니다."
+      >
+        <div className="grid gap-6 md:grid-cols-2">
+          <article className="flex flex-col gap-3.5 rounded-[18px] border border-slate-200 p-8">
+            <p className="text-[13px] font-bold text-accent">위더스콘텐츠 · 진행 중</p>
+            <h3 className="text-[22px] font-extrabold">개발팀 AI 에이전트 하네스</h3>
+            <p className="leading-relaxed text-slate-600">
+              팀원마다 달랐던 에이전트 결과물의 품질과 검증 방식을 맞춥니다. 자유도는 유지하고, 백엔드
+              인터페이스처럼 작업이 맞물리는 지점만 리뷰 체크리스트로 강제합니다.
+            </p>
+          </article>
+          <article className="flex flex-col gap-4 rounded-[18px] border border-slate-200 p-8">
+            <p className="text-[13px] font-bold text-accent">MARU · 개인 프로젝트</p>
+            <h3 className="text-[22px] font-extrabold">역할별 에이전트 팀</h3>
+            <figure className="flex flex-col items-center gap-2.5" aria-label="팀장 아래 백엔드, 프론트, 디자이너 에이전트가 있는 구조">
+              <div className="rounded-[10px] bg-slate-900 px-5 py-2.5 text-[15px] font-bold text-white">
+                팀장 · 지시 · 검토 · 병합
+              </div>
+              <div className="h-5 w-0.5 bg-slate-300" aria-hidden="true" />
+              <div className="flex flex-wrap justify-center gap-2.5">
+                {["백엔드", "프론트", "디자이너"].map((r) => (
+                  <div key={r} className="rounded-[10px] border border-slate-300 px-4 py-2 text-sm font-medium">
+                    {r}
+                  </div>
+                ))}
+              </div>
+            </figure>
+            <p className="text-[15px] leading-relaxed text-slate-600">
+              역할별 git worktree 분리, 커밋은 팀장 검토 후에만. pytest 69개 · 실데이터 재시험으로 검증.
+            </p>
+          </article>
+        </div>
+      </Section>
+
+      {/* Career + Skills */}
+      <Section id="career" title="경력" muted>
+        <ol className="ml-2 border-l-2 border-slate-300">
+          {careers.map((c) => (
+            <li key={c.company} className="relative flex flex-col gap-2 pb-10 pl-8 last:pb-0">
+              <span
+                className={`absolute top-1.5 -left-[7px] h-3 w-3 rounded-full ${c.highlight ? "bg-accent" : "bg-slate-400"}`}
+                aria-hidden="true"
+              />
+              <p className="font-mono text-sm text-slate-600">{c.period}</p>
+              <h3 className="text-[21px] font-extrabold">
+                {c.company}{" "}
+                <span className={`text-[15px] font-bold ${c.highlight ? "text-accent" : "text-slate-600"}`}>
+                  · {c.role}
+                </span>
+              </h3>
+              <p className="leading-relaxed text-slate-600">{c.summary}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {skills.map((s) => (
+            <div key={s.group} className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="mb-3 text-sm font-bold text-slate-600">{s.group}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {s.items.map((i) => (
+                  <li key={i} className="rounded-md bg-slate-100 px-2.5 py-1 text-sm font-medium">
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+    </>
+  );
+}
