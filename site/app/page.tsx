@@ -148,9 +148,9 @@ export default function Home() {
               ))}
             </ul>
             <p className="text-[15px] leading-relaxed text-slate-600">
-              운영 문의 대응과 디버깅 절차도 스킬로 만들었습니다. 디버깅 스킬은 MARU에서 에이전트 편향을 깨려고 처음
-              찾은 &lsquo;실패한 시도들이 공통으로 건드리지 않은 것 찾기&rsquo; 방법을 팀 도구로 옮긴 것으로, 오래
-              막혔던 번역 로딩 버그를 이 방법으로 풀었습니다.
+              운영 문의 대응과 디버깅 절차도 스킬로 만들었습니다. 오래 막혔던 번역 로딩 버그에서 에이전트가 특정 가능성을
+              암묵적으로 배제한 채 같은 범위만 맴도는 것을 보고, &lsquo;실패한 시도들이 공통으로 건드리지 않은 것
+              찾기&rsquo;를 지시해 풀었습니다. 이 방법을 디버깅 스킬로 만들었습니다.
             </p>
           </article>
           <article className="flex flex-col gap-4 rounded-[18px] border border-slate-200 p-8">
@@ -170,8 +170,19 @@ export default function Home() {
               </div>
             </figure>
             <p className="text-[15px] leading-relaxed text-slate-600">
-              역할별 git worktree 분리, 커밋은 팀장 검토 후에만. pytest 69개 · 실데이터 재시험으로 검증.
+              역할별 git worktree 분리. 커밋은 내가 요청할 때만, 하위 결과는 팀장이 diff 검토 후 병합.
             </p>
+            <ul className="flex flex-col gap-2.5 text-[15px] leading-relaxed text-slate-600">
+              {[
+                ["AI 판단도 숫자로 검증", "AI 확률이 '항상 같은 값'보다 22% 부정확한 걸 확인하고 매수 판단에서 제외. 지금은 기록만 하며 계속 채점"],
+                ["비교할 수 있게 실험부터 설계", "모델 대항전에서 LLM은 목표 비중만, 체결·손익은 코드가 계산. 반복 편차 33%p → 0.0%p"],
+                ["실돈이 나가는 문은 사람이", "실계좌 매수 스위치는 직접 열고, 장부는 '체결된 만큼만 기록' 원칙으로"],
+              ].map(([t, d]) => (
+                <li key={t} className="border-l-2 border-slate-300 pl-3">
+                  <span className="font-bold text-slate-900">{t}</span> · {d}
+                </li>
+              ))}
+            </ul>
           </article>
         </div>
       </Section>
