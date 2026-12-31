@@ -8,7 +8,9 @@ export type Project = {
   name: string;
   role: string;
   period: string;
-  metric: string;
+  tagline: string;
+  keywords: string[];
+  thumb: string;
   tint: string;
   image: string;
   summary: string;
@@ -24,7 +26,9 @@ export const projects: Project[] = [
     name: "포포몬",
     role: "풀스택",
     period: "2025.07 – 현재 · 위더스콘텐츠",
-    metric: "Lighthouse 21 → 62",
+    tagline: "인플루언서와 광고주를 잇는 체험단 모집·매칭 플랫폼",
+    keywords: ["SNS 채널 구조 개선", "외부 데이터 신뢰성", "선정 취소 흐름"],
+    thumb: "/images/gallery/popomon-connect.jpg",
     tint: "bg-blue-100",
     image: "/images/popomon.png",
     summary:
@@ -92,7 +96,9 @@ export const projects: Project[] = [
     name: "SINPLE",
     role: "프론트엔드",
     period: "2023.07 – 2025.03 · 크리스틴컴퍼니",
-    metric: "리렌더링 −81%",
+    tagline: "AI 견적부터 공장 매칭까지 잇는 신발 제조 B2B 플랫폼",
+    keywords: ["상태 구조 개선", "견적 흐름 재설계", "React Query v5"],
+    thumb: "/images/gallery/sinple-factory-map.jpg",
     tint: "bg-teal-100",
     image: "/images/sinple.jpg",
     summary:
@@ -137,7 +143,9 @@ export const projects: Project[] = [
     name: "KRISTAG",
     role: "프론트엔드",
     period: "2023.07 – 2025.03 · 크리스틴컴퍼니",
-    metric: "API 과호출 해결",
+    tagline: "사내 AI 학습용 이미지 데이터 라벨링 툴",
+    keywords: ["API 과호출 해결", "이탈 방지", "줌 뷰어"],
+    thumb: "/images/gallery/kristag-labeling.jpg",
     tint: "bg-amber-100",
     image: "/images/kristag.png",
     summary:
@@ -173,7 +181,9 @@ export const projects: Project[] = [
     name: "MARU",
     role: "개인 프로젝트",
     period: "2026.09 – 진행 중",
-    metric: "역할별 에이전트 팀",
+    tagline: "LLM이 판단하는 개인 주식 자동매매 봇",
+    keywords: ["역할별 에이전트 팀", "모델 대항전", "로그·DB 교차검증"],
+    thumb: "/images/maru.svg",
     tint: "bg-violet-100",
     image: "/images/maru.svg",
     summary:

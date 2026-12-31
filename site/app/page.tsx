@@ -63,8 +63,14 @@ export default function Home() {
                 href={`/projects/${p.slug}/`}
                 className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <div className={`flex h-44 items-end p-6 ${p.tint}`}>
-                  <span className="text-2xl font-extrabold tracking-tight tabular-nums sm:text-[28px]">{p.metric}</span>
+                <div className="aspect-[16/9] overflow-hidden border-b border-slate-200 bg-slate-100">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.thumb}
+                    alt={`${p.name} 화면`}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
                 </div>
                 <div className="flex flex-1 flex-col gap-2.5 px-7 pt-6 pb-7">
                   <div className="flex flex-wrap items-center gap-2">
@@ -73,7 +79,15 @@ export default function Home() {
                       {p.role}
                     </span>
                   </div>
-                  <p className="leading-relaxed text-slate-600">{p.summary}</p>
+                  <p className="text-[13px] font-bold text-accent">{p.period}</p>
+                  <p className="text-[16.5px] leading-relaxed font-medium">{p.tagline}</p>
+                  <ul className="flex flex-wrap gap-1.5" aria-label="주요 작업">
+                    {p.keywords.map((k) => (
+                      <li key={k} className="rounded-lg border border-slate-300 px-2.5 py-1 text-[13.5px] text-slate-700">
+                        {k}
+                      </li>
+                    ))}
+                  </ul>
                   <p className="mt-auto pt-2 font-mono text-[13px] text-slate-500">{p.stack.join(" · ")}</p>
                 </div>
               </Link>
