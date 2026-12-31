@@ -18,6 +18,7 @@ export type Project = {
   cases: CaseSection[];
   extras?: Extra[];
   gallery?: GalleryItem[];
+  galleryNote?: string;
 };
 
 export const projects: Project[] = [
@@ -183,9 +184,16 @@ export const projects: Project[] = [
     period: "2026.09 – 진행 중",
     tagline: "LLM이 판단하는 개인 주식 자동매매 봇",
     keywords: ["역할별 에이전트 팀", "모델 대항전", "로그·DB 교차검증"],
-    thumb: "/images/maru.svg",
+    thumb: "/images/maru/dashboard-home.jpg",
     tint: "bg-violet-100",
-    image: "/images/maru.svg",
+    image: "/images/maru/dashboard-home.jpg",
+    gallery: [
+      { src: "/images/maru/arena.jpg", caption: "LLM 모델 대항전 리더보드 (2026.04~08, 15런 실제 결과)" },
+      { src: "/images/maru/mobile.jpg", caption: "모바일 홈 · 매매 · 타임라인" },
+      { src: "/images/maru/trades.jpg", caption: "PC 매매 내역" },
+      { src: "/images/maru/trade-detail.jpg", caption: "거래 상세 · 매수·매도 판단 근거" },
+    ],
+    galleryNote: "대시보드 화면의 종목·금액은 대시보드 시험용 샘플 데이터이며 실제 계좌가 아닙니다.",
     summary:
       "LLM 기반 주식 자동매매. 역할별 AI 에이전트 팀으로 개발하고, 로그·DB 교차검증으로 운영.",
     stack: ["Python", "Claude Code"],

@@ -121,6 +121,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {p.gallery && p.gallery.length > 0 && (
           <section className="flex flex-col gap-6">
             <h2 className="text-2xl font-extrabold sm:text-[28px]">화면</h2>
+            {p.galleryNote && <p className="-mt-3 text-sm text-slate-600">{p.galleryNote}</p>}
             <ul className="grid gap-6 md:grid-cols-2">
               {p.gallery.map((g) => (
                 <li key={g.src}>
