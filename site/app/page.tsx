@@ -134,9 +134,9 @@ export default function Home() {
               ))}
             </ul>
             <p className="text-[15px] leading-relaxed text-slate-600">
-              운영 문의 대응과 디버깅 절차도 스킬로 만들었습니다. 디버깅 스킬은 MARU의 에이전트 편향 해결과 같은
-              &lsquo;실패한 시도들이 공통으로 건드리지 않은 것 찾기&rsquo; 방법으로, 오래 막혔던 번역 로딩 버그를
-              이 방법으로 풀었습니다.
+              운영 문의 대응과 디버깅 절차도 스킬로 만들었습니다. 디버깅 스킬은 MARU에서 에이전트 편향을 깨려고 처음
+              찾은 &lsquo;실패한 시도들이 공통으로 건드리지 않은 것 찾기&rsquo; 방법을 팀 도구로 옮긴 것으로, 오래
+              막혔던 번역 로딩 버그를 이 방법으로 풀었습니다.
             </p>
           </article>
           <article className="flex flex-col gap-4 rounded-[18px] border border-slate-200 p-8">
