@@ -15,7 +15,7 @@ export default function Home() {
           끝까지 책임지는 개발자입니다.
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-slate-600 sm:text-[19px]">
-          React·TypeScript로 운영 중인 서비스를 만들어 왔고, 포포몬부터는 PHP·MySQL 백엔드까지 함께
+          React·TypeScript로 운영 중인 서비스를 만들어 왔고, 현 회사의 포포몬부터는 PHP·MySQL 백엔드까지 함께
           맡고 있습니다. 개선은 항상 전후 수치로 확인합니다.
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
@@ -115,7 +115,7 @@ export default function Home() {
       >
         <div className="grid gap-6 md:grid-cols-2">
           <article className="flex flex-col gap-3.5 rounded-[18px] border border-slate-200 p-8">
-            <p className="text-[13px] font-bold text-accent">위더스콘텐츠 · 도입 중</p>
+            <p className="text-[13px] font-bold text-accent">위더스콘텐츠 · 개발팀 · 도입 중</p>
             <h3 className="text-[22px] font-extrabold">개발팀 AI 에이전트 하네스</h3>
             <p className="leading-relaxed text-slate-600">
               한 사람의 PC에만 있던 규칙·스킬·테스트를 개발자 3명이 함께 쓰는 공용 환경으로 옮겼습니다.
