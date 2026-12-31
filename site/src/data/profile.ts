@@ -7,10 +7,11 @@ export const profile = {
   resumeUrl: "/resume.pdf",
 };
 
-export const heroMetrics = [
-  { label: "포포몬 메인 Lighthouse", before: "21", after: "62", note: "API 호출 순서 재설계" },
-  { label: "SINPLE 리렌더링", before: "", after: "−81%", note: "Recoil atom 단위 상태 분리" },
-  { label: "신규 SNS 채널 추가 기간", before: "7일", after: "1~2일", note: "채널 레지스트리 · 6,700건 회귀 검증" },
+export const heroPoints = [
+  { title: "팀에 AI를 들여왔습니다", desc: "개발팀 AI 에이전트 하네스 구축", source: "위더스콘텐츠" },
+  { title: "바꿀 때 깨뜨리지 않습니다", desc: "회귀 검증 6,700건, 기존 결함 3건 발견", source: "포포몬" },
+  { title: "사용자 흐름부터 다시 설계합니다", desc: "견적 5단계 → 3단계, AI 즉시 견적 / 매니저 검토 자동 분기", source: "SINPLE" },
+  { title: "쉬운 해결보다 맞는 해결을 고릅니다", desc: "서버를 바꾸지 않고 디바운스로 API 과호출 해결", source: "KRISTAG" },
 ];
 
 export const careers = [

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Section } from "@/components/Section";
-import { careers, education, heroMetrics, profile, skills } from "@/data/profile";
+import { careers, education, heroPoints, profile, skills } from "@/data/profile";
 import { otherProjects, projects } from "@/data/projects";
 
 export default function Home() {
@@ -38,20 +38,12 @@ export default function Home() {
             연락하기
           </a>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-3">
-          {heroMetrics.map((m) => (
-            <li key={m.label} className="rounded-2xl border border-slate-200 bg-slate-50 p-7">
-              <p className="mb-3 text-sm font-medium text-slate-600">{m.label}</p>
-              <p className="text-3xl font-extrabold tracking-tight tabular-nums lg:text-[38px]">
-                {m.before && (
-                  <>
-                    {m.before} <span aria-hidden="true">→</span>
-                    <span className="sr-only">에서</span>{" "}
-                  </>
-                )}
-                <span className="text-accent">{m.after}</span>
-              </p>
-              <p className="mt-3 text-sm text-slate-600">{m.note}</p>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+          {heroPoints.map((m) => (
+            <li key={m.title} className="flex flex-col gap-2.5 rounded-2xl border border-slate-200 bg-slate-50 p-7">
+              <p className="text-[13px] font-bold text-accent">{m.source}</p>
+              <p className="text-xl font-extrabold tracking-tight sm:text-[22px]">{m.title}</p>
+              <p className="text-[15px] leading-relaxed text-slate-600">{m.desc}</p>
             </li>
           ))}
         </ul>
