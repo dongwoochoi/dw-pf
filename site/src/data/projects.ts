@@ -29,9 +29,9 @@ export const projects: Project[] = [
     period: "2025.07 – 현재 · 위더스콘텐츠",
     tagline: "인플루언서와 광고주를 잇는 체험단 모집·매칭 플랫폼",
     keywords: ["SNS 채널 구조 개선", "외부 데이터 신뢰성", "선정 취소 흐름"],
-    thumb: "/images/gallery/popomon-connect.jpg",
+    thumb: "/images/gallery/popomon-campaign.jpg",
     tint: "bg-blue-100",
-    image: "/images/popomon.png",
+    image: "/images/gallery/popomon-campaign.jpg",
     summary:
       "인플루언서 매칭·체험단 모집 플랫폼. SNS 채널 레지스트리화, 외부 데이터 신뢰성 확보, 선정 취소 흐름 재설계, PHP 백엔드 병행.",
     stack: ["Next.js", "TypeScript", "Zustand", "SWR", "Chart.js", "PHP", "MySQL"],
@@ -47,7 +47,6 @@ export const projects: Project[] = [
     gallery: [
       { src: "/images/gallery/popomon-connect.jpg", caption: "커넥트 관리 화면" },
       { src: "/images/gallery/popomon-applicants.jpg", caption: "지원자 관리 페이지" },
-      { src: "/images/gallery/popomon-campaign.jpg", caption: "캠페인 상세 화면" },
     ],
     cases: [
       {
