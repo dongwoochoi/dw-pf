@@ -8,7 +8,7 @@ export const profile = {
 };
 
 export const heroPoints = [
-  { title: "팀에 AI를 들여왔습니다", desc: "개발팀 AI 에이전트 하네스 구축", source: "위더스콘텐츠" },
+  { title: "팀에 AI를 들여오고 있습니다", desc: "개발자 3명 공용 에이전트 환경 설계 · 팀 합의 57개 항목 · 검토 의견 44건 반영", source: "위더스콘텐츠" },
   { title: "바꿀 때 깨뜨리지 않습니다", desc: "회귀 검증 6,700건, 기존 결함 3건 발견", source: "포포몬" },
   { title: "사용자 흐름부터 다시 설계합니다", desc: "견적 5단계 → 3단계, AI 즉시 견적 / 매니저 검토 자동 분기", source: "SINPLE" },
   { title: "쉬운 해결보다 맞는 해결을 고릅니다", desc: "서버를 바꾸지 않고 디바운스로 API 과호출 해결", source: "KRISTAG" },
@@ -20,7 +20,7 @@ export const careers = [
     role: "풀스택",
     period: "2025.07 – 현재",
     summary:
-      "포포몬 프론트엔드 + PHP(CodeIgniter 3)·MySQL 백엔드, 커넥트 자동 매칭, 국가별 SMS 인증 라우팅, 개발팀 AI 에이전트 하네스 구축",
+      "포포몬 프론트엔드 + PHP(CodeIgniter 3)·MySQL 백엔드, 커넥트 자동 매칭, 국가별 SMS 인증 라우팅, 선정 취소 흐름 재설계, 개발팀 AI 에이전트 하네스 설계·도입",
     highlight: true,
   },
   {

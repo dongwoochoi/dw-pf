@@ -115,11 +115,28 @@ export default function Home() {
       >
         <div className="grid gap-6 md:grid-cols-2">
           <article className="flex flex-col gap-3.5 rounded-[18px] border border-slate-200 p-8">
-            <p className="text-[13px] font-bold text-accent">위더스콘텐츠 · 진행 중</p>
+            <p className="text-[13px] font-bold text-accent">위더스콘텐츠 · 도입 중</p>
             <h3 className="text-[22px] font-extrabold">개발팀 AI 에이전트 하네스</h3>
             <p className="leading-relaxed text-slate-600">
-              팀원마다 달랐던 에이전트 결과물의 품질과 검증 방식을 맞춥니다. 자유도는 유지하고, 백엔드
-              인터페이스처럼 작업이 맞물리는 지점만 리뷰 체크리스트로 강제합니다.
+              한 사람의 PC에만 있던 규칙·스킬·테스트를 개발자 3명이 함께 쓰는 공용 환경으로 옮겼습니다.
+              팀 회의에서 57개 항목을 확정하고 검토 의견 44건의 수용 여부를 정했으며, 규칙마다 이유와 버린
+              대안을 결정 기록 23건으로 남겼습니다.
+            </p>
+            <ul className="flex flex-col gap-2.5 text-[15px] leading-relaxed text-slate-600">
+              {[
+                ["한 저장소에 모으기", "AI는 별도 플러그인 저장소를 권했지만, 3명 규모에서는 저장소를 하나 더 관리하는 비용이 더 크다고 판단"],
+                ["운영 DB는 지시할 때만", "전면 금지하면 원인 분석을 못 하고, 자율에 맡기면 위험해서 사람이 연결을 바꾸고 지시할 때만 읽기"],
+                ["자유와 강제의 기준", "코드는 자유롭게, DB는 확인 후에, 푸시는 사람만. 기계가 판별할 수 있는 규칙은 문장 대신 훅으로 차단"],
+              ].map(([t, d]) => (
+                <li key={t} className="border-l-2 border-slate-300 pl-3">
+                  <span className="font-bold text-slate-900">{t}</span> · {d}
+                </li>
+              ))}
+            </ul>
+            <p className="text-[15px] leading-relaxed text-slate-600">
+              운영 문의 대응과 디버깅 절차도 스킬로 만들었습니다. 디버깅 스킬은 MARU의 에이전트 편향 해결과 같은
+              &lsquo;실패한 시도들이 공통으로 건드리지 않은 것 찾기&rsquo; 방법으로, 오래 막혔던 번역 로딩 버그를
+              이 방법으로 풀었습니다.
             </p>
           </article>
           <article className="flex flex-col gap-4 rounded-[18px] border border-slate-200 p-8">
