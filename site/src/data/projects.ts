@@ -29,7 +29,7 @@ export const projects: Project[] = [
     period: "2025.07 – 현재 · 위더스콘텐츠",
     tagline: "인플루언서와 광고주를 잇는 체험단 모집·매칭 플랫폼",
     keywords: ["SNS 채널 구조 개선", "외부 데이터 신뢰성", "선정 취소 흐름"],
-    thumb: "/images/gallery/popomon-campaign.jpg",
+    thumb: "/images/popomon-logo.jpg",
     tint: "bg-blue-100",
     image: "/images/gallery/popomon-campaign.jpg",
     summary:
