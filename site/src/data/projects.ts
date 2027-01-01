@@ -31,7 +31,7 @@ export const projects: Project[] = [
     keywords: ["SNS 채널 구조 개선", "외부 데이터 신뢰성", "선정 취소 흐름"],
     thumb: "/images/popomon-logo.jpg",
     tint: "bg-blue-100",
-    image: "/images/gallery/popomon-campaign.jpg",
+    image: "/images/popomon-logo.jpg",
     summary:
       "인플루언서 매칭·체험단 모집 플랫폼. SNS 채널 레지스트리화, 외부 데이터 신뢰성 확보, 선정 취소 흐름 재설계, PHP 백엔드 병행.",
     stack: ["Next.js", "TypeScript", "Zustand", "SWR", "Chart.js", "PHP", "MySQL"],
@@ -45,6 +45,7 @@ export const projects: Project[] = [
       { title: "신규 SNS 플랫폼(샤오홍슈) 연동", desc: "SNS 등록 폼, 압축 URL 포함 유효성 검증, 모집현황 반영까지 전체 플로우 구현." },
     ],
     gallery: [
+      { src: "/images/gallery/popomon-campaign.jpg", caption: "캠페인 상세 화면" },
       { src: "/images/gallery/popomon-connect.jpg", caption: "커넥트 관리 화면" },
       { src: "/images/gallery/popomon-applicants.jpg", caption: "지원자 관리 페이지" },
     ],

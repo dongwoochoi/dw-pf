@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <img
           src={p.image}
           alt={`${p.name} 서비스 화면`}
-          className="max-h-[420px] w-full rounded-2xl border border-slate-200 bg-slate-50 object-contain"
+          className="max-h-[420px] w-full rounded-2xl border border-slate-200 bg-white object-contain"
         />
 
         {p.cases.map((c, i) => (
