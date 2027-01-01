@@ -74,7 +74,13 @@ export function MailButton({ email, className }: { email: string; className?: st
         className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4"
       >
         {toast && (
-          <p className="rounded-xl bg-slate-900 px-5 py-3 text-[15px] font-medium text-white shadow-lg ring-1 ring-white/15">
+          <p className="flex items-center gap-2.5 rounded-xl bg-white px-5 py-3.5 text-[15px] font-semibold text-slate-900 shadow-2xl ring-1 ring-slate-200">
+            <span
+              aria-hidden="true"
+              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[12px] font-bold text-white"
+            >
+              ✓
+            </span>
             {toast}
           </p>
         )}
