@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import { MailButton } from "./MailButton";
 
 export function Footer() {
   return (
@@ -11,12 +12,10 @@ export function Footer() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a
-            href={`mailto:${profile.email}`}
+          <MailButton
+            email={profile.email}
             className="inline-flex min-h-12 items-center rounded-[10px] bg-white px-6 font-bold text-slate-900 hover:bg-slate-200"
-          >
-            메일 보내기
-          </a>
+          />
           <a
             href={profile.github}
             className="inline-flex min-h-12 items-center rounded-[10px] border border-slate-600 px-6 font-bold text-white hover:border-slate-400"
