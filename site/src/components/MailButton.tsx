@@ -2,9 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// TODO: 확인용. 확인이 끝나면 false로 되돌릴 것.
-const ALWAYS_NOTIFY = true;
-
 async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text);
@@ -50,7 +47,7 @@ export function MailButton({ email, className }: { email: string; className?: st
     const t = window.setTimeout(async () => {
       window.removeEventListener("blur", markOpened);
       document.removeEventListener("visibilitychange", onVisibility);
-      if (appOpened && !ALWAYS_NOTIFY) return;
+      if (appOpened) return;
       const ok = await copied;
       setToast(
         ok
